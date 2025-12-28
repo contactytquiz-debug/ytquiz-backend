@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Naina</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    /* --------- Global Styles --------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-main: #fff7f9;
+      --bg-soft: #ffe4ea;
+      --accent: #e11d48;        /* romantic red-pink */
+      --accent-soft: #fb7185;
+      --text-main: #111827;
+      --text-soft: #4b5563;
+      --muted: #9ca3af;
+      --btn-bg: #e11d48;
+      --btn-bg-hover: #be123c;
+      --btn-text: #fff7fb;
+      --border-soft: rgba(248, 113, 113, 0.4);
+      --transition-fast: 0.3s ease;
+      --transition-slow: 0.6s ease;
+      --content-width: min(900px, 100%);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background:
+        radial-gradient(circle at top, #ffe4ea 0, #fff7fb 45%, #ffffff 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      overflow: hidden; /* each screen scrolls internally */
+    }
+
+    main {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* --------- Floating heart balloons background --------- */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      width: 24px;
+      height: 20px;
+      background: radial-gradient(circle at 30% 30%, #fff0f5 0, #fb7185 45%, #be123c 100%);
+      transform: rotate(-45deg);
+      opacity: 0.35;
+      animation: floatUp 18s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 20px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -12px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 12px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(-45deg) scale(0.7);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-20vh) rotate(-45deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .heart:nth-child(1)  { left: 6%;  animation-duration: 18s; animation-delay: 0s; }
+    .heart:nth-child(2)  { left: 18%; animation-duration: 22s; animation-delay: 3s; }
+    .heart:nth-child(3)  { left: 30%; animation-duration: 19s; animation-delay: 6s; }
+    .heart:nth-child(4)  { left: 42%; animation-duration: 24s; animation-delay: 2s; }
+    .heart:nth-child(5)  { left: 54%; animation-duration: 20s; animation-delay: 5s; }
+    .heart:nth-child(6)  { left: 66%; animation-duration: 23s; animation-delay: 1s; }
+    .heart:nth-child(7)  { left: 78%; animation-duration: 21s; animation-delay: 4s; }
+    .heart:nth-child(8)  { left: 90%; animation-duration: 25s; animation-delay: 7s; }
+    .heart:nth-child(9)  { left: 12%; animation-duration: 26s; animation-delay: 9s; }
+    .heart:nth-child(10) { left: 72%; animation-duration: 27s; animation-delay: 11s; }
+
+    /* --------- Screens / Steps --------- */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2.5rem 1.5rem 3rem;
+      overflow-y: auto;  /* scroll inside each screen */
+    }
+
+    .screen.active {
+      display: flex;
+      animation: fadeIn var(--transition-slow) forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      width: var(--content-width);
+      padding: 2.5rem 2rem;
+      border-radius: 1.5rem;
+      background: #ffffffcc;
+      box-shadow:
+        0 18px 40px rgba(148, 27, 74, 0.18),
+        0 0 0 1px rgba(248, 113, 113, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 3rem 3.5rem;
+      }
+    }
+
+    h1, h2 {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 3.3vw, 2.5rem);
+      color: #111827;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+      color: #111827;
+    }
+
+    p {
+      color: var(--text-soft);
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+
+    .muted {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(
+        to right,
+        transparent,
+        rgba(248, 113, 113, 0.7),
+        transparent
+      );
+      margin: 0.75rem 0;
+    }
+
+    .emphasis {
+      color: #1f2933;
+      font-style: italic;
+    }
+
+    /* --------- Buttons --------- */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 0.65rem 1.5rem;
+      border: 1px solid var(--border-soft);
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition:
+        background var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast);
+      box-shadow: 0 10px 25px rgba(190, 24, 93, 0.25);
+    }
+
+    button span.arrow {
+      font-size: 1.1rem;
+      transition: transform var(--transition-fast);
+    }
+
+    button:hover {
+      background: var(--btn-bg-hover);
+      border-color: rgba(248, 113, 113, 0.9);
+      transform: translateY(-1px);
+      box-shadow: 0 15px 40px rgba(190, 24, 93, 0.35);
+    }
+
+    button:hover span.arrow {
+      transform: translateX(2px);
+    }
+
+    button.secondary {
+      background: transparent;
+      border-color: rgba(248, 113, 113, 0.35);
+      box-shadow: none;
+      color: var(--accent);
+    }
+
+    button.secondary:hover {
+      background: #fff0f3;
+    }
+
+    /* --------- Step-specific Tweaks --------- */
+    .step-tag {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        border-radius: 1rem;
+        padding: 1.9rem 1.4rem;
+      }
+
+      .actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* --------- Memories Page --------- */
+    .memory-intro {
+      color: #1f2933;
+    }
+
+    .memory-timeline {
+      position: relative;
+      margin-top: 1rem;
+      padding-left: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .memory-timeline::before {
+      content: "";
+      position: absolute;
+      left: 0.6rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(
+        to bottom,
+        rgba(248, 113, 113, 0.2),
+        rgba(248, 113, 113, 0.9),
+        rgba(248, 113, 113, 0.2)
+      );
+    }
+
+    .memory-item {
+      position: relative;
+      padding: 0.4rem 0 0.2rem;
+    }
+
+    .memory-dot {
+      position: absolute;
+      left: -1.8rem;
+      top: 0.4rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #fecaca 0, #fb7185 60%, #be123c 100%);
+      box-shadow: 0 0 18px rgba(248, 113, 113, 0.7);
+    }
+
+    .memory-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
+      align-items: baseline;
+      margin-bottom: 0.3rem;
+    }
+
+    .memory-date {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .memory-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .memory-text {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    .memory-image-wrapper {
+      margin-top: 0.6rem;
+      display: inline-block;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12);
+      max-width: 260px;
+      background: #ffffff;
+    }
+
+    .memory-image-wrapper img {
+      display: block;
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .memory-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0.35rem 0.65rem 0.5rem;
+      background: #fff7fb;
+    }
+
+    @media (max-width: 480px) {
+      .memory-image-wrapper img {
+        height: 150px;
+      }
+    }
+
+    /* --------- Letter Page --------- */
+    .card-letter {
+      background: #ffffffd9;
+    }
+
+    .letter-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+      margin-top: 0.75rem;
+    }
+
+    @media (min-width: 900px) {
+      .letter-wrapper {
+        flex-direction: row;
+        align-items: stretch;
+      }
+    }
+
+    .letter-paper {
+      flex: 1.2;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 250, 248, 1),
+        rgba(255, 255, 255, 1)
+      );
+      color: #111827;
+      border-radius: 1rem;
+      padding: 1.4rem 1.6rem;
+      box-shadow:
+        0 10px 25px rgba(148, 163, 184, 0.4),
+        0 0 0 1px rgba(203, 213, 225, 0.6);
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 1.02rem;
+      line-height: 1.8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        to bottom,
+        rgba(248, 113, 113, 0.28) 1px,
+        transparent 1px
+      );
+      background-size: 100% 1.8rem;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .letter-scroll {
+      position: relative;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 0.6rem;
+    }
+
+    .letter-paper p {
+      color: #111827;
+      margin-bottom: 0.5rem;
+    }
+
+    .letter-paper p.closing {
+      margin-top: 0.8rem;
+    }
+
+    .letter-image {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-image img {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 1rem;
+      object-fit: cover;
+      box-shadow:
+        0 12px 30px rgba(148, 163, 184, 0.5),
+        0 0 0 1px rgba(209, 213, 219, 0.9);
+      background: #ffffff;
+    }
+
+    .letter-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    /* ---------- Final screen (light, NAINA from "I love you") ---------- */
+    #step6 {
+      background: radial-gradient(circle at top, #ffe4ea 0, #fff 60%, #fff 100%);
+      overflow: hidden;
+      padding: 0;           /* override generic padding */
+      align-items: center;  /* center card vertically */
+    }
+
+    #step6 .card {
+      background: transparent;
+      box-shadow: none;
+      align-items: center;
+      text-align: center;
+      gap: 2rem;
+    }
+
+    .final-heading {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #6b7280;
+    }
+
+    .name-container {
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1vw;
+      width: 100%;
+      max-width: 850px;
+    }
+
+    .letter-big {
+      position: relative;
+      width: clamp(55px, 12vw, 120px);
+      height: clamp(110px, 22vw, 210px);
+      overflow: hidden;
+    }
+
+    /* Tiny "I love you" words fill */
+    .fill {
+      position: absolute;
+      inset: 0;
+      font-size: clamp(7px, 1.05vw, 11px);
+      line-height: 1.35;
+      color: rgba(220, 38, 38, 0.9);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      animation: slowDrift 18s linear infinite;
+    }
+
+    @keyframes slowDrift {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-40%); }
+    }
+
+    /* Letter shapes via clip-path */
+    .letter-n .fill {
+      clip-path: polygon(
+        0% 0%,
+        18% 0%,
+        78% 75%,
+        78% 0%,
+        100% 0%,
+        100% 100%,
+        82% 100%,
+        22% 25%,
+        22% 100%,
+        0% 100%
+      );
+    }
+
+    .letter-a .fill {
+      clip-path: polygon(
+        50% 0%,
+        90% 100%,
+        72% 100%,
+        63% 72%,
+        37% 72%,
+        28% 100%,
+        10% 100%
+      );
+    }
+
+    .letter-i .fill {
+      clip-path: polygon(
+        30% 0%,
+        70% 0%,
+        70% 15%,
+        55% 15%,
+        55% 85%,
+        70% 85%,
+        70% 100%,
+        30% 100%,
+        30% 85%,
+        45% 85%,
+        45% 15%,
+        30% 15%
+      );
+    }
+
+    /* Glow around the whole name */
+    .name-glow {
+      position: absolute;
+      inset: 0;
+      filter: blur(40px);
+      opacity: 0.35;
+      pointer-events: none;
+      background: radial-gradient(circle at center, #fecaca 0, transparent 60%);
+      mix-blend-mode: screen;
+    }
+
+    .final-text {
+      max-width: 520px;
+      margin-inline: auto;
+      color: #374151;
+    }
+
+    .final-confession {
+      font-size: 1.05rem;
+      margin-top: 0.7rem;
+    }
+
+    .final-note {
+      font-size: 0.9rem;
+      margin-top: 0.9rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background shayari / voice audio -->
+  <!-- Replace shayari.mp3 with your actual recorded file name -->
+  <audio id="bg-audio" src="shayari.mp3" loop></audio>
+
+  <!-- Floating heart balloons background -->
+  <div class="hearts" aria-hidden="true">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+
+  <main>
+    <!-- STEP 1: Headphones + start with sound (only one button) -->
+    <section class="screen active" id="step1">
+      <div class="card">
+        <div class="step-tag">For your eyes. And your ears.</div>
+        <h1>Put your headphones on.</h1>
+        <div class="paragraphs">
+          <p>
+            I made this little website for one person only. It has my words, my voice,
+            and something I’ve been wanting to say for a long time.
+          </p>
+          <p>
+            To feel it properly, <span class="highlight">wear your headphones</span>,
+            find a quiet moment, and let everything else wait for a few minutes.
+          </p>
+          <p class="muted">
+            When you’re ready, press &ldquo;Start with sound&rdquo;. My voice will play
+            softly in the background until the very end.
+          </p>
+        </div>
+        <div class="actions">
+          <button data-next="step2" data-play-audio="true">
+            <span>Start with sound</span>
+            <span class="arrow">▶</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: About this page -->
+    <section class="screen" id="step2">
+      <div class="card">
+        <div class="step-tag">Page 1</div>
+        <h2>This is not a random website.</h2>
+        <div class="paragraphs">
+          <p>
+            You didn&rsquo;t search for this. You didn&rsquo;t ask for a website.
+            Yet somehow, you&rsquo;re here, reading these lines on your screen.
+          </p>
+          <p>
+            I wanted to give you something different from a normal message or a long chat.
+            Something you could <span class="highlight">walk through slowly</span>,
+            like turning the pages of a secret little book.
+          </p>
+          <p>
+            Every part of this page was made with one person in mind. As you keep going,
+            I hope it quietly starts to feel like it was always meant to be yours.
+          </p>
+        </div>
+        <div class="actions">
+          <button data-next="step3">
+            <span>Go on</span>
+            <span class="arrow">→</span>
+          </button>
+          <button class="secondary" data-next="step1">
+            <span>Back</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: About her, reveal it's Naina -->
+    <section class="screen" id="step3">
+      <div class="card">
+        <div class="step-tag">Page 2</div>
+        <h2>There’s someone I need to talk about.</h2>
+        <div class="paragraphs">
+          <p>
+            She laughs in a way that makes even bad days feel lighter. She worries too much,
+            but somehow still finds the energy to care for everyone around her.
+          </p>
+          <p>
+            When she walks into a room, the whole place feels different,
+            even if she doesn&rsquo;t notice it. When she isn&rsquo;t there,
+            something small but important goes missing.
+          </p>
+          <p>
+            She overthinks, she feels deeply, she gets tired, but she still keeps going.
+            And somebody out there thinks she is <span class="highlight">so much more
+            special</span> than she realises.
+          </p>
+          <div class="divider"></div>
+          <p class="emphasis">
+            For me, that someone has one name: NAINA.
+          </p>
+          <p>
+            I’ve tried to say all of this in texts, in calls, in half-finished drafts.
+            Nothing ever felt right. So I poured it here instead, into memories, a letter,
+            and one last small thing waiting at the end.
+          </p>
+        </div>
+        <div class="actions">
+          <button data-next="step4">
+            <span>See our memories</span>
+            <span class="arrow">→</span>
+          </button>
+          <button class="secondary" data-next="step2">
+            <span>Back</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: Memories page -->
+    <section class="screen" id="step4">
+      <div class="card">
+        <div class="step-tag">Us &mdash; in little moments</div>
+        <h2>Some memories I keep replaying.</h2>
+        <div class="paragraphs">
+          <p class="memory-intro">
+            I don&rsquo;t know which moments stand out the most for you, but these are
+            a few that I carry with me all the time. Scroll slowly and see if they
+            make you remember the same things.
+          </p>
+
+          <div class="memory-timeline">
+            <!-- MEMORY 1 -->
+            <div class="memory-item">
+              <div class="memory-dot"></div>
+              <div class="memory-header">
+                <span class="memory-date">The first time</span>
+                <span class="memory-title">That call that never seemed to end</span>
+              </div>
+              <p class="memory-text">
+                I still remember how that call started with something simple, and then
+                somehow it turned into hours of talking about everything and nothing.
+                The way your voice sounded when you were half laughing and half sleepy
+                is still one of my favourite sounds. I didn&rsquo;t want to hang up,
+                and for the first time in a while, I didn&rsquo;t feel like checking the time.
+              </p>
+              <div class="memory-image-wrapper">
+                <!-- Replace memory-1.jpg with your photo for this memory -->
+                <img src="memory-1.jpg" alt="One of our first memories together">
+                <div class="memory-caption">
+                  Maybe you don&rsquo;t even know how special that night was for me.
+                </div>
+              </div>
+            </div>
+
+            <!-- MEMORY 2 -->
+            <div class="memory-item">
+              <div class="memory-dot"></div>
+              <div class="memory-header">
+                <span class="memory-date">A random day</span>
+                <span class="memory-title">When a normal moment felt perfect</span>
+              </div>
+              <p class="memory-text">
+                There was this one day that probably looked normal from the outside:
+                just us talking, laughing about stupid things, complaining about life.
+                But something about that day felt different. I remember looking at you
+                and thinking, &ldquo;If I could freeze any moment and stay in it a
+                little longer, it would be this one.&rdquo;
+              </p>
+              <div class="memory-image-wrapper">
+                <!-- Replace memory-2.jpg -->
+                <img src="memory-2.jpg" alt="A random but perfect day with you">
+                <div class="memory-caption">
+                  Not a special occasion. Just a special feeling.
+                </div>
+              </div>
+            </div>
+
+            <!-- MEMORY 3 -->
+            <div class="memory-item">
+              <div class="memory-dot"></div>
+              <div class="memory-header">
+                <span class="memory-date">Your smile</span>
+                <span class="memory-title">That moment you laughed too hard</span>
+              </div>
+              <p class="memory-text">
+                There was a moment when you laughed so hard that you tried to hide your
+                face, but your eyes gave you away. I don&rsquo;t even remember the joke,
+                but I remember your smile perfectly. That&rsquo;s when I realised that
+                seeing you happy might be one of my favourite things in this world.
+              </p>
+              <div class="memory-image-wrapper">
+                <!-- Replace memory-3.jpg -->
+                <img src="memory-3.jpg" alt="You laughing, or something that reminds me of it">
+                <div class="memory-caption">
+                  I think about that smile more often than you know.
+                </div>
+              </div>
+            </div>
+
+            <!-- MEMORY 4 -->
+            <div class="memory-item">
+              <div class="memory-dot"></div>
+              <div class="memory-header">
+                <span class="memory-date">The quiet moments</span>
+                <span class="memory-title">When we didn’t even need words</span>
+              </div>
+              <p class="memory-text">
+                Some of my favourite memories aren&rsquo;t loud or exciting at all.
+                They&rsquo;re the quiet ones &mdash; when we were just sitting,
+                texting slowly, or sharing music, or simply being there for each other
+                without saying too much. Those moments made me realise how comfortable
+                my heart feels around you.
+              </p>
+              <div class="memory-image-wrapper">
+                <!-- Replace memory-4.jpg -->
+                <img src="memory-4.jpg" alt="A calm quiet moment that reminds me of us">
+                <div class="memory-caption">
+                  Even silence feels different when it’s with you.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="emphasis" style="margin-top: 0.8rem;">
+            I don’t know which memory you loved the most. But I know that every single one
+            of them matters to me, because you are in it.
+          </p>
+        </div>
+
+        <div class="actions">
+          <button data-next="step5">
+            <span>Now, my letter</span>
+            <span class="arrow">→</span>
+          </button>
+          <button class="secondary" data-next="step3">
+            <span>Back</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: Handwritten letter page -->
+    <section class="screen" id="step5">
+      <div class="card card-letter">
+        <div class="step-tag">A letter, only for Naina</div>
+        <h2>From my hands, to your heart.</h2>
+
+        <div class="letter-wrapper">
+          <!-- Typed version of your letter (you can change this text) -->
+          <div class="letter-paper">
+            <div class="letter-scroll">
+              <!-- Replace these <p> lines with your real letter text if you want -->
+              <p>Dear Naina,</p>
+              <p>
+                I wrote you this letter because some feelings don&rsquo;t fit inside
+                a normal chat. They need paper, ink, and a little bit of courage.
+              </p>
+              <p>
+                Line by line, I tried to capture how much you mean to me &mdash;
+                the way you make ordinary days feel lighter, the way your messages
+                can change the colour of my mood, the way just thinking of you
+                makes everything feel a little less heavy.
+              </p>
+              <p>
+                Maybe the words aren&rsquo;t perfect. My handwriting probably isn&rsquo;t
+                either. But every single line is honest, and every word is meant for you.
+              </p>
+              <p class="closing">
+                Yours,<br/>
+                [Your Name]
+              </p>
+            </div>
+          </div>
+
+          <!-- Photo/scan of your real handwritten letter -->
+          <div class="letter-image">
+            <!-- Replace handwritten-letter.jpg with your real letter image -->
+            <img src="handwritten-letter.jpg" alt="My handwritten letter for you, Naina">
+          </div>
+        </div>
+
+        <p class="letter-note">
+          (This is the same letter you&rsquo;re holding in your hands or seeing as a picture.
+          I wanted it to live here too, inside this small website made only for you.)
+        </p>
+
+        <div class="actions">
+          <button data-next="step6">
+            <span>Turn the last page</span>
+            <span class="arrow">→</span>
+          </button>
+          <button class="secondary" data-next="step4">
+            <span>Back</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 6: Final page – NAINA from "I love you", pure confession -->
+    <section class="screen" id="step6">
+      <div class="card">
+        <div class="final-heading">If you ever wonder who cares this much about you…</div>
+
+        <div class="name-container" aria-label="NAINA, made of the words I love you">
+          <div class="name-glow"></div>
+
+          <!-- N -->
+          <div class="letter-big letter-n">
+            <div class="fill"></div>
+          </div>
+          <!-- A -->
+          <div class="letter-big letter-a">
+            <div class="fill"></div>
+          </div>
+          <!-- I -->
+          <div class="letter-big letter-i">
+            <div class="fill"></div>
+          </div>
+          <!-- N -->
+          <div class="letter-big letter-n">
+            <div class="fill"></div>
+          </div>
+          <!-- A -->
+          <div class="letter-big letter-a">
+            <div class="fill"></div>
+          </div>
+        </div>
+
+        <div class="final-text">
+          <p>
+            Every tiny piece of those letters is the same three words, over and over:
+            <span class="highlight">I love you</span>.
+          </p>
+          <p class="final-confession">
+            This isn’t a question. I’m not asking for a yes or a no.  
+            I just wanted you to know who it is that cares this much about you &mdash;
+            who thinks of your smile on bad days, who replays your laughter in their head,
+            who quietly hopes your day is a little softer than yesterday.
+          </p>
+          <p class="final-note">
+            You don’t have to say anything or decide anything.  
+            Just remember: somewhere out here, there is a heart that beats a little
+            differently whenever it thinks of <span class="highlight">you</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ---------- Screen navigation + audio ----------
+    const screens = document.querySelectorAll(".screen");
+    const buttons = document.querySelectorAll("[data-next]");
+    const audio = document.getElementById("bg-audio");
+    let audioStarted = false;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextId = btn.getAttribute("data-next");
+        const shouldPlayAudio = btn.hasAttribute("data-play-audio");
+
+        if (shouldPlayAudio && audio && !audioStarted) {
+          audio.play().then(() => {
+            audioStarted = true;
+          }).catch(() => {
+            // If browser blocks autoplay, we just continue silently.
+          });
+        }
+
+        if (!nextId) return;
+        screens.forEach((s) => s.classList.remove("active"));
+        const nextScreen = document.getElementById(nextId);
+        if (nextScreen) {
+          nextScreen.classList.add("active");
+          // scroll that screen to the top
+          nextScreen.scrollTop = 0;
+        }
+      });
+    });
+
+    // ---------- Fill letters with repeated "I love you" ----------
+    const fills = document.querySelectorAll(".fill");
+    fills.forEach((fill) => {
+      const phrase = "I love you ";
+      let text = "";
+      // Make sure there's more than enough text to visually fill the shape
+      while (text.length < 1200) {
+        text += phrase;
+      }
+      fill.textContent = text.trim();
+    });
+  </script>
+</body>
+</html>
